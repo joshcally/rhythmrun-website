@@ -12,25 +12,26 @@
   <meta property="og:site_name" content="Rhythm Run" />
   <meta property="og:title" content="Rhythm Run: Clockwork City" />
   <meta property="og:description" content="A running game that teaches you to read rhythm." />
-  <meta property="og:image" content="https://rhythmrunapp.com/images/city.jpg" />
+  <meta property="og:image" content="https://rhythmrunapp.com/images/icon.png" />
   <meta property="og:url" content="https://rhythmrunapp.com/" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <header class="hero">
     <div class="hero-inner">
-      <h1><img src="images/logo.png" alt="Rhythm Run: Clockwork City" class="logo" width="1400" height="467" /></h1>
-      <p class="tagline">A running game that teaches you to read rhythm.</p>
-      <p class="badge">Coming soon to the App Store for iPhone and iPad</p>
+      <h1><img src="images/logo.png" alt="Rhythm Run: Clockwork City" class="logo clear-of-stars" width="1400" height="467" /></h1>
+      <p class="tagline"><span class="clear-of-stars">A running game that teaches you to read rhythm.</span></p>
+      <p class="badge clear-of-stars">Coming soon to the App Store for iPhone and iPad</p>
     </div>
   </header>
 
   <main>
     <section class="intro">
       <img src="images/icon.png" alt="" class="app-icon" width="160" height="160" />
-      <p>Tap on the beat to jump, hold, and run through a city of clocks and gears.
+      <p class="clear-of-stars">Tap on the beat to jump, hold, and run through a city of clocks and gears.
       Every obstacle is a note on the page, so reading the music is how you win.</p>
     </section>
 
@@ -56,11 +57,12 @@
 
   <footer>
     <nav>
-      <a href="mailto:beeskeysapp@gmail.com?subject=Rhythm%20Run">Contact &amp; support</a>
-      <a href="https://beeskeysapp.com/privacy.html">Privacy policy</a>
-      <a href="https://beeskeysapp.com/">Bees Keys Apps</a>
+      <a class="clear-of-stars" href="mailto:beeskeysapp@gmail.com?subject=Rhythm%20Run">Contact &amp; support</a>
+      <a href="https://beeskeysapp.com/privacy.html" class="clear-of-stars">Privacy policy</a>
+      <a href="https://beeskeysapp.com/" class="clear-of-stars">Bees Keys Apps</a>
     </nav>
-    <p>&copy; 2026 Bees Keys Apps</p>
+    <p><span class="clear-of-stars">&copy; 2026 Bees Keys Apps</span></p>
   </footer>
+  <script src="stars.js"></script>
 </body>
 </html>
