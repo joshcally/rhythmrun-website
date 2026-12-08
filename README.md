@@ -9,10 +9,11 @@ Preview locally with `python3 -m http.server` and open http://localhost:8000.
 - `index.html`: the whole page, in order: nav, hero, game intro, Learn, Teacher Studio, Q&A, Ready to Run, footer.
 - `styles.css`: colours and sizes are variables at the top.
 - `stars.js`: the app's breathing night sky (the canvas behind the hero).
-- `images/worlds/<world>-800.jpg` / `-1600.jpg`: the world paintings the page uses (rooftops, library, observatory, station), exported from
+- `images/worlds/<world>-800.jpg` / `-1600.jpg`: the world paintings the page uses (library, observatory, station), exported from
   `RhythmRun/Resources/Assets.xcassets/World*.imageset/*-iphone.png`. To re-export one:
   `sips -s format jpeg -s formatOptions 78 --resampleWidth 1600 <src.png> --out images/worlds/<world>-1600.jpg`
   (use 800 / quality 75 for the small one).
+- `images/hero-runner.jpg`: the hero image, a 4:3 crop (1024×768, from 392px down) of the runner artwork from App Store panel 1.
 - `images/app-store-badge.svg`: Apple's official black "Download on the App Store" badge. Don't recolour or edit it.
 - `fonts/RhythmRunDisplay-Regular.ttf`: the game's heading font, a modified Limelight (see `fonts/OFL-Limelight.txt`).
 
