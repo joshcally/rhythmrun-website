@@ -3,65 +3,265 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rhythm Run: Clockwork City | Learn to read rhythm</title>
-  <meta name="description" content="Rhythm Run: Clockwork City is a running game for iPhone and iPad that teaches kids and beginners to read rhythm, one note at a time, across ten worlds and a hundred levels." />
+  <title>Rhythm Run: Clockwork City | A rhythm-reading adventure</title>
+  <meta name="description" content="Rhythm Run: Clockwork City is a rhythm-reading adventure for iPhone and iPad. Tap, hold, and rest with real music notation across ten worlds and a hundred levels. Free to try." />
   <link rel="canonical" href="https://rhythmrunapp.com/" />
   <meta name="theme-color" content="#141d4a" />
+  <!-- Safari on iOS shows a native "Open / Get" banner for the app. -->
+  <meta name="apple-itunes-app" content="app-id=6798901426" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <meta property="og:site_name" content="Rhythm Run" />
   <meta property="og:title" content="Rhythm Run: Clockwork City" />
-  <meta property="og:description" content="A running game that teaches you to read rhythm." />
-  <meta property="og:image" content="https://rhythmrunapp.com/images/icon.png" />
+  <meta property="og:description" content="A rhythm-reading adventure through Clockwork City. Free to try on iPhone and iPad." />
+  <meta property="og:image" content="https://rhythmrunapp.com/images/worlds/station-1600.jpg" />
   <meta property="og:url" content="https://rhythmrunapp.com/" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="fonts/RhythmRunDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Main">
+    <a class="clear-of-stars" href="#game">The Game</a>
+    <a class="clear-of-stars" href="#city">Explore the City</a>
+    <a class="clear-of-stars" href="#teachers">For Teachers</a>
+    <a class="clear-of-stars" href="#faq">Q&amp;A</a>
+    <a class="clear-of-stars" href="mailto:beeskeysapp@gmail.com?subject=Rhythm%20Run">Support</a>
+  </nav>
+
   <header class="hero">
-    <div class="hero-inner">
-      <h1><img src="images/logo.png" alt="Rhythm Run: Clockwork City" class="logo clear-of-stars" width="1400" height="467" /></h1>
-      <p class="tagline"><span class="clear-of-stars">A running game that teaches you to read rhythm.</span></p>
-      <p class="badge clear-of-stars">Coming soon to the App Store for iPhone and iPad</p>
+    <h1><img src="images/logo.png" alt="Rhythm Run: Clockwork City" class="logo clear-of-stars" width="1400" height="466" /></h1>
+    <p class="tagline"><span class="clear-of-stars">A rhythm-reading adventure through Clockwork City.</span></p>
+
+    <!-- The download link. The same block closes the page (search "store-cta"). -->
+    <div class="store-cta">
+      <a class="store-badge clear-of-stars" href="https://apps.apple.com/us/app/rhythm-run-clockwork-city/id6798901426">
+        <img src="images/app-store-badge.svg" alt="Download on the App Store" width="180" height="60" />
+      </a>
+      <p class="store-note"><span class="clear-of-stars">Free to try &middot; iPhone and iPad</span></p>
     </div>
+
+    <!-- HERO IMAGE. Swap in a landscape gameplay screenshot when there is one
+         (keep its natural ratio and update width/height). For a looping clip:
+         <video class="showcase-media" autoplay muted loop playsinline poster="images/gameplay-poster.jpg" width="1600" height="738">
+           <source src="images/gameplay.mp4" type="video/mp4" />
+         </video>
+         See README.md for the reduced-motion note. -->
+    <figure class="showcase">
+      <img class="showcase-media"
+           src="images/worlds/rooftops-1600.jpg"
+           srcset="images/worlds/rooftops-800.jpg 800w, images/worlds/rooftops-1600.jpg 1600w"
+           sizes="(min-width: 1140px) 1060px, 94vw"
+           width="1600" height="740"
+           alt="The Old Quarter Rooftops at night: slate roofs and lit windows above a river, with the clock tower on its island beyond." />
+      <figcaption class="clear-of-stars">World 1 &middot; Old Quarter Rooftops</figcaption>
+    </figure>
   </header>
 
-  <main>
-    <section class="intro">
-      <img src="images/icon.png" alt="" class="app-icon" width="160" height="160" />
-      <p class="clear-of-stars">Tap on the beat to jump, hold, and run through a city of clocks and gears.
-      Every obstacle is a note on the page, so reading the music is how you win.</p>
+  <main id="main">
+    <section class="intro" id="game">
+      <h2>10 Worlds. 100 Levels.</h2>
+      <p>Tap, hold, and rest with the beat as you explore a city of clocks and gears.
+      The rhythm on the page controls every move, so reading the music is how you play.</p>
     </section>
 
-    <section class="features">
-      <div class="feature">
-        <h2>Ten worlds</h2>
-        <p>Rooftops to the railway station: a hundred levels, each one teaching a single new idea.</p>
+    <section class="city" id="city" aria-labelledby="city-title">
+      <div class="section-head">
+        <h2 id="city-title">Explore Clockwork City</h2>
+        <p>Journey from the Old Quarter Rooftops to the Grand Railway Station, discovering new rhythms along the way.</p>
       </div>
-      <div class="feature">
-        <h2>Real notation</h2>
-        <p>From quarter notes to syncopation, triplets and compound meter, written the way you'll see it in real music.</p>
+      <!-- One <figure> per world, in campaign order. Images: images/worlds/<name>-800.jpg / -1600.jpg -->
+      <div class="gallery" tabindex="0" role="region" aria-label="The ten worlds of Clockwork City (scrolls sideways)">
+        <figure><img src="images/worlds/rooftops-800.jpg" srcset="images/worlds/rooftops-800.jpg 800w, images/worlds/rooftops-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="370" loading="lazy" alt="" /><figcaption><span>1</span> Old Quarter Rooftops</figcaption></figure>
+        <figure><img src="images/worlds/clocktower-800.jpg" srcset="images/worlds/clocktower-800.jpg 800w, images/worlds/clocktower-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="369" loading="lazy" alt="" /><figcaption><span>2</span> The Great Clock Tower</figcaption></figure>
+        <figure><img src="images/worlds/factory-800.jpg" srcset="images/worlds/factory-800.jpg 800w, images/worlds/factory-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="370" loading="lazy" alt="" /><figcaption><span>3</span> Automaton Factory</figcaption></figure>
+        <figure><img src="images/worlds/bridge-800.jpg" srcset="images/worlds/bridge-800.jpg 800w, images/worlds/bridge-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="369" loading="lazy" alt="" /><figcaption><span>4</span> The Bridge of Bells</figcaption></figure>
+        <figure><img src="images/worlds/cathedral-800.jpg" srcset="images/worlds/cathedral-800.jpg 800w, images/worlds/cathedral-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="370" loading="lazy" alt="" /><figcaption><span>5</span> Cathedral of Time</figcaption></figure>
+        <figure><img src="images/worlds/gardens-800.jpg" srcset="images/worlds/gardens-800.jpg 800w, images/worlds/gardens-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="369" loading="lazy" alt="" /><figcaption><span>6</span> Mechanical Gardens</figcaption></figure>
+        <figure><img src="images/worlds/observatory-800.jpg" srcset="images/worlds/observatory-800.jpg 800w, images/worlds/observatory-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="369" loading="lazy" alt="" /><figcaption><span>7</span> The Observatory</figcaption></figure>
+        <figure><img src="images/worlds/library-800.jpg" srcset="images/worlds/library-800.jpg 800w, images/worlds/library-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="370" loading="lazy" alt="" /><figcaption><span>8</span> The Brassbound Library</figcaption></figure>
+        <figure><img src="images/worlds/market-800.jpg" srcset="images/worlds/market-800.jpg 800w, images/worlds/market-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="370" loading="lazy" alt="" /><figcaption><span>9</span> The Gilded Market</figcaption></figure>
+        <figure><img src="images/worlds/station-800.jpg" srcset="images/worlds/station-800.jpg 800w, images/worlds/station-1600.jpg 1600w" sizes="(min-width: 800px) 620px, 84vw" width="800" height="369" loading="lazy" alt="" /><figcaption><span>10</span> Grand Railway Station</figcaption></figure>
       </div>
-      <div class="feature">
-        <h2>Original music</h2>
-        <p>Every level has its own tune, written for the game.</p>
+    </section>
+
+    <section class="learn" aria-labelledby="learn-title">
+      <div class="feature-row">
+      <!-- IMAGE SLOT: a learn card next to the same rhythm in gameplay works best.
+           Until then, a world painting. -->
+      <figure class="feature-media">
+        <img src="images/worlds/library-800.jpg" srcset="images/worlds/library-800.jpg 800w, images/worlds/library-1600.jpg 1600w" sizes="(min-width: 900px) 560px, 92vw" width="800" height="370" loading="lazy"
+             alt="The Brassbound Library: shelves of books around a great brass clock under a glass dome." />
+      </figure>
+      <div class="feature-copy">
+        <h2 id="learn-title">Learn to Read Real Rhythms</h2>
+        <p>Start with quarter notes and half notes, then work your way through eighth notes, sixteenth notes,
+        ties, dotted rhythms, triplets, syncopation, compound meter, and more.</p>
+        <p>New rhythms are introduced step by step as you progress through the city.</p>
+        <p class="aside">Every level has its own original music, written for the game.</p>
       </div>
-      <div class="feature">
-        <h2>For classrooms</h2>
-        <p>Teachers can build practice sets in the Studio and share them with a single code.</p>
+      </div>
+    </section>
+
+    <section class="studio" id="teachers" aria-labelledby="studio-title">
+      <div class="feature-row reverse">
+        <!-- IMAGE SLOT: a Teacher Studio screenshot (Create Rhythms, Players, or Saved). -->
+        <figure class="feature-media">
+          <img src="images/worlds/observatory-800.jpg" srcset="images/worlds/observatory-800.jpg 800w, images/worlds/observatory-1600.jpg 1600w" sizes="(min-width: 900px) 560px, 92vw" width="800" height="369" loading="lazy"
+               alt="The Observatory: a brass telescope under a green dome, the city's spires far below." />
+        </figure>
+        <div class="feature-copy">
+          <p class="eyebrow">For music teachers</p>
+          <h2 id="studio-title">Teacher Studio</h2>
+          <p class="lede">Make rhythm practice your own.</p>
+          <ul class="studio-points">
+            <li>Unlimited student profiles</li>
+            <li>Create, share, and save custom rhythm runs</li>
+          </ul>
+          <p>Choose the rhythms your students are working on, customize their practice runs, and share them with a simple code.
+          Students play your runs for free.</p>
+          <p class="fine">Teacher Studio is an optional in-app purchase, separate from the game&rsquo;s worlds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions &amp; Answers</h2>
+        <p>Rhythm Run is free to try, with two optional purchases that do different jobs.</p>
+      </div>
+
+      <div class="unlocks">
+        <div class="unlock">
+          <h3>All Worlds</h3>
+          <p class="unlock-for">For players</p>
+          <p>Opens Worlds 2&ndash;10: ninety more levels, and every rhythm the game teaches.</p>
+          <p class="unlock-not">Does not include Teacher Studio.</p>
+        </div>
+        <div class="unlock">
+          <h3>Teacher Studio</h3>
+          <p class="unlock-for">For music teachers</p>
+          <p>Unlimited student profiles, every Create option, and saving and sharing rhythm runs by code.</p>
+          <p class="unlock-not">Does not include Worlds 2&ndash;10.</p>
+        </div>
+      </div>
+
+      <!-- Native <details name="faq">: no JavaScript. The shared name keeps one
+           answer open at a time where supported; the first starts open. -->
+      <div class="faq-list">
+        <details name="faq" open>
+          <summary>Is Rhythm Run free?</summary>
+          <div class="faq-answer">
+            <p>Yes, to start. The whole first world (ten levels) is free, and you can preview the first level of every
+            other world. Up to three players can each have their own profile, and you can try the Teacher Studio&rsquo;s
+            Create tab with World 1&rsquo;s rhythms.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>What&rsquo;s the difference between All Worlds and Teacher Studio?</summary>
+          <div class="faq-answer">
+            <p><strong>All Worlds</strong> is the rest of the game: Worlds 2&ndash;10 and their ninety levels.</p>
+            <p><strong>Teacher Studio</strong> is a tool for teachers: unlimited student profiles, plus the full Create
+            Rhythms options (every rhythm, meter, tempo, and length) and the ability to save runs and share them as Practice Codes.</p>
+            <p>Each one does its own job. Buying one does not include the other.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>I&rsquo;m a teacher. Which one do I need?</summary>
+          <div class="faq-answer">
+            <p>If you want to build practice runs for your students and share them, or keep a profile for each student
+            on a studio iPad, get <strong>Teacher Studio</strong>. If you also want to play through the full adventure
+            on that device, add <strong>All Worlds</strong>.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Do my students need to buy anything to play my rhythm runs?</summary>
+          <div class="faq-answer">
+            <p>No. Students enter your Practice Code in the free app and play the run you made. They only need
+            All Worlds if they want to continue the adventure past World 1.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Does All Worlds add more player profiles?</summary>
+          <div class="faq-answer">
+            <p>No. The game holds up to three player profiles, enough for a family. Unlimited profiles come with Teacher Studio.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Are these subscriptions?</summary>
+          <div class="faq-answer">
+            <p>No. Both are one-time purchases. If you reinstall or get a new device, tap <em>Restore Purchases</em> in Settings.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Does my child need to read music already?</summary>
+          <div class="faq-answer">
+            <p>No. The first world starts with quarter notes and half notes, and each new rhythm is introduced on its own before it appears in a level.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Can I adjust it for different students?</summary>
+          <div class="faq-answer">
+            <p>Yes. Timing can be Relaxed, Normal, or Strict. Counting can use numbers or Takadimi, and note names can be American (quarter note) or British (crotchet).</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Is Rhythm Run safe for young children?</summary>
+          <div class="faq-answer">
+            <p>Rhythm Run is rated 4+, with no ads, no tracking, and no account. Its App Store privacy label is &ldquo;Data Not Collected.&rdquo;</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Does it need an internet connection?</summary>
+          <div class="faq-answer">
+            <p>No. You can play offline. The internet is only used to buy or restore purchases, and to sync progress through iCloud.</p>
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Which devices does it run on?</summary>
+          <div class="faq-answer">
+            <p>iPhone and iPad with iOS 16 or later, played in landscape. It also runs on Macs with Apple silicon.</p>
+          </div>
+        </details>
+      </div>
+
+      <p class="faq-more">Another question? Email <a href="mailto:beeskeysapp@gmail.com?subject=Rhythm%20Run">beeskeysapp@gmail.com</a></p>
+    </section>
+
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="finale-inner">
+        <h2 id="finale-title">Ready to Run?</h2>
+        <p>Explore the first world for free. Unlock the complete adventure when you&rsquo;re ready to keep going.</p>
+        <div class="store-cta">
+          <a class="store-badge" href="https://apps.apple.com/us/app/rhythm-run-clockwork-city/id6798901426">
+            <img src="images/app-store-badge.svg" alt="Download on the App Store" width="180" height="60" loading="lazy" />
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <nav>
-      <a class="clear-of-stars" href="mailto:beeskeysapp@gmail.com?subject=Rhythm%20Run">Contact &amp; support</a>
-      <a href="https://beeskeysapp.com/privacy.html" class="clear-of-stars">Privacy policy</a>
-      <a href="https://beeskeysapp.com/" class="clear-of-stars">Bees Keys Apps</a>
+    <nav aria-label="Footer">
+      <a href="mailto:beeskeysapp@gmail.com?subject=Rhythm%20Run">Contact &amp; support</a>
+      <a href="https://beeskeysapp.com/privacy.html">Privacy policy</a>
+      <a href="https://beeskeysapp.com/">Bees Keys Apps</a>
     </nav>
-    <p><span class="clear-of-stars">&copy; 2026 Bees Keys Apps</span></p>
+    <p>&copy; 2026 Practice Through Play LLC</p>
   </footer>
   <script src="stars.js"></script>
 </body>
