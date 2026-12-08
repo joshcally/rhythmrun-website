@@ -235,3 +235,45 @@ footer::before { content: ""; display: block; width: min(var(--content), 100%); 
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; margin-bottom: .6rem; }
 footer a { color: var(--brass-light); text-decoration-color: rgba(253,227,160,.4); text-underline-offset: 3px; }
 footer p { margin: 0; }
+
+/* ---------- Privacy policy and other plain pages ---------- */
+.legal-head { text-align: center; padding: clamp(1.5rem, 4vw, 2.5rem) 1.25rem 0; }
+.legal-logo { display: inline-block; }
+.legal-logo img { width: min(360px, 72vw); filter: drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
+
+.legal {
+  max-width: 44rem;
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto clamp(3rem, 7vw, 5rem);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 5vw, 3.5rem);
+  background: rgba(10, 16, 48, .94);
+  border-top: 1px solid var(--brass-dim);
+  border-bottom: 1px solid var(--brass-dim);
+}
+.legal h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--brass-light);
+  font-size: clamp(2.1rem, 5vw, 2.8rem);
+  text-align: center;
+  margin: 0;
+  line-height: 1.15;
+}
+.legal-date { text-align: center; color: var(--ivory-muted); font-style: italic; margin: .4rem 0 2rem; }
+.legal-lede { font-size: 1.15rem; text-align: center; margin: 0 auto 1rem; max-width: 34rem; }
+.legal h2 {
+  font-size: 1.35rem;
+  margin: 2.25rem 0 .6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(233,184,92,.18);
+}
+.legal p { margin: 0 0 .9rem; }
+.legal-summary { list-style: none; padding: 0; margin: 0 0 1rem; }
+.legal-summary li { position: relative; padding: .3rem 0 .3rem 1.5rem; }
+.legal-summary li::before {
+  content: "";
+  position: absolute; left: .2rem; top: .95rem;
+  width: 7px; height: 7px;
+  transform: rotate(45deg);
+  background: var(--brass);
+}
+.legal-page footer { background: var(--navy-deep); }
