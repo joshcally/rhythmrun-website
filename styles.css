@@ -69,13 +69,12 @@ h3 { font-size: 1.5rem; margin: 0; }
 .hero { text-align: center; padding: clamp(1.25rem, 4vw, 2.5rem) 1.25rem 0; }
 .hero h1 { margin: 0; }
 .logo { width: min(600px, 88vw); margin: 0 auto; filter: drop-shadow(0 8px 24px rgba(0,0,0,.55)); }
-.tagline span, .store-note span, .showcase figcaption { display: inline-block; }
+.tagline span, .showcase figcaption { display: inline-block; }
 .tagline { font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-style: italic; margin: .6rem 0 1.4rem; }
 
 .store-cta { display: flex; flex-direction: column; align-items: center; gap: .55rem; }
 .store-badge { display: inline-block; line-height: 0; }
 .store-badge img { width: 180px; height: auto; }
-.store-note { margin: 0; color: var(--brass); font-size: .95rem; letter-spacing: .06em; }
 
 .showcase { max-width: 1060px; margin: clamp(1.75rem, 4vw, 2.75rem) auto 0; }
 .showcase-media, .feature-media img {
