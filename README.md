@@ -6,10 +6,10 @@ Preview locally with `python3 -m http.server` and open http://localhost:8000.
 
 ## Where things are
 
-- `index.html`: the whole page, in order: nav, hero, game intro, the ten worlds, Learn, Teacher Studio, Q&A, Ready to Run, footer.
+- `index.html`: the whole page, in order: nav, hero, game intro, Learn, Teacher Studio, Q&A, Ready to Run, footer.
 - `styles.css`: colours and sizes are variables at the top.
 - `stars.js`: the app's breathing night sky (the canvas behind the hero).
-- `images/worlds/<world>-800.jpg` / `-1600.jpg`: the ten world paintings, exported from
+- `images/worlds/<world>-800.jpg` / `-1600.jpg`: the world paintings the page uses (rooftops, library, observatory, station), exported from
   `RhythmRun/Resources/Assets.xcassets/World*.imageset/*-iphone.png`. To re-export one:
   `sips -s format jpeg -s formatOptions 78 --resampleWidth 1600 <src.png> --out images/worlds/<world>-1600.jpg`
   (use 800 / quality 75 for the small one).
