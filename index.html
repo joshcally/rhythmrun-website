@@ -67,11 +67,15 @@
 
     <section class="learn" aria-labelledby="learn-title">
       <div class="feature-row">
-      <!-- IMAGE SLOT: a learn card next to the same rhythm in gameplay works best.
-           Until then, a world painting. -->
+      <!-- Level 1-1 in the app: the rhythm plays, then the card flips to explain it.
+           Cropped, silent 8-second loop (images/learn-card.mp4); the poster is the learn side.
+           Plays only while on screen, and not at all with reduced motion (script at the end). -->
       <figure class="feature-media">
-        <img src="images/worlds/library-800.jpg" srcset="images/worlds/library-800.jpg 800w, images/worlds/library-1600.jpg 1600w" sizes="(min-width: 900px) 560px, 92vw" width="800" height="370" loading="lazy"
-             alt="The Brassbound Library: shelves of books around a great brass clock under a glass dome." />
+        <video class="loop-video" muted loop playsinline preload="none" width="1120" height="512"
+               poster="images/learn-card-poster.jpg"
+               aria-label="A level card from Rhythm Run: four quarter notes in 4/4 light up one by one as the beat is counted, then the card flips to explain 4/4 time and the quarter note.">
+          <source src="images/learn-card.mp4" type="video/mp4" />
+        </video>
       </figure>
       <div class="feature-copy">
         <h2 id="learn-title">Learn to Read Real Rhythms</h2>
@@ -240,5 +244,21 @@
     <p>&copy; 2026 Practice Through Play LLC</p>
   </footer>
   <script src="stars.js"></script>
+  <script>
+    // Loop videos: play while on screen, never for visitors who prefer reduced motion.
+    (function () {
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var videos = document.querySelectorAll(".loop-video");
+      if (!("IntersectionObserver" in window)) return;
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !still.matches) { e.target.play().catch(function () {}); }
+          else { e.target.pause(); }
+        });
+      }, { threshold: 0.4 });
+      videos.forEach(function (v) { seen.observe(v); });
+      still.addEventListener("change", function () { if (still.matches) videos.forEach(function (v) { v.pause(); }); });
+    })();
+  </script>
 </body>
 </html>
